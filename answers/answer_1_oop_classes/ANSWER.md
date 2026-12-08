@@ -1,11 +1,7 @@
 # STD912S -- Software Tools for Data Science
+
 ## First Assignment: FP-Growth Algorithm
 
-**Student Name:** _______________________________
-**Student Number:** _______________________________
-**Date:** _______________________________
-
----
 
 ## Problem Statement
 
@@ -18,13 +14,13 @@ and show the manual calculations.
 
 ## Dataset
 
-| Transaction | Items |
-|---|---|
-| T1 | Bread, Milk, Butter |
-| T2 | Bread, Butter |
-| T3 | Bread, Milk |
-| T4 | Milk, Butter |
-| T5 | Bread |
+| Transaction | Items               |
+| ----------- | ------------------- |
+| T1          | Bread, Milk, Butter |
+| T2          | Bread, Butter       |
+| T3          | Bread, Milk         |
+| T4          | Milk, Butter        |
+| T5          | Bread               |
 
 **Minimum support count:** 2
 
@@ -34,11 +30,11 @@ and show the manual calculations.
 
 **Step 1 -- count every item (one database scan):**
 
-| Item | Count | Frequent (>= 2)? |
-|---|---|---|
-| Bread | 4 | yes |
-| Butter | 3 | yes |
-| Milk | 3 | yes |
+| Item   | Count | Frequent (>= 2)? |
+| ------ | ----- | ---------------- |
+| Bread  | 4     | yes              |
+| Butter | 3     | yes              |
+| Milk   | 3     | yes              |
 
 All three items clear the min_support = 2 cutoff, so all three stay in the tree.
 
@@ -53,13 +49,13 @@ used is **Bread, Milk, Butter**.
 **Step 3 -- insert each transaction (second database scan)**, keeping
 only frequent items and sorting them into that order:
 
-| Transaction | Frequent items, in tree order | Path taken |
-|---|---|---|
-| T1 | Bread, Milk, Butter | new: Bread(1)->Milk(1)->Butter(1) |
-| T2 | Bread, Butter | reuses Bread; new branch Butter(1) off Bread (Milk absent) |
-| T3 | Bread, Milk | reuses Bread->Milk, both counts +1 |
-| T4 | Milk, Butter | new: Milk(1)->Butter(1), a second root branch (no Bread) |
-| T5 | Bread | reuses Bread, count +1 |
+| Transaction | Frequent items, in tree order | Path taken                                                 |
+| ----------- | ----------------------------- | ---------------------------------------------------------- |
+| T1          | Bread, Milk, Butter           | new: Bread(1)->Milk(1)->Butter(1)                          |
+| T2          | Bread, Butter                 | reuses Bread; new branch Butter(1) off Bread (Milk absent) |
+| T3          | Bread, Milk                   | reuses Bread->Milk, both counts +1                         |
+| T4          | Milk, Butter                  | new: Milk(1)->Butter(1), a second root branch (no Bread)   |
+| T5          | Bread                         | reuses Bread, count +1                                     |
 
 **The FP-tree:**
 
@@ -84,10 +80,10 @@ what gets walked when building a conditional pattern base below.
 
 **Header table** (every node carrying each item, with its path from the root):
 
-| Item | Nodes (path -> count) |
-|---|---|
-| Bread | (root) Bread:4 |
-| Milk | (Bread) Milk:2 ; (root) Milk:1 |
+| Item   | Nodes (path -> count)                                       |
+| ------ | ----------------------------------------------------------- |
+| Bread  | (root) Bread:4                                              |
+| Milk   | (Bread) Milk:2 ; (root) Milk:1                              |
 | Butter | (Bread, Milk) Butter:1 ; (Bread) Butter:1 ; (Milk) Butter:1 |
 
 **Step 4 -- mine the tree.** No more database scans from here -- every
@@ -119,19 +115,19 @@ candidate itemsets one size at a time instead of building a tree.
 
 **C1 -> L1** (scan 1 -- count every item, same counts as Step 1 above):
 
-| Item | Count | Frequent (>= 2)? |
-|---|---|---|
-| Bread | 4 | yes |
-| Butter | 3 | yes |
-| Milk | 3 | yes |
+| Item   | Count | Frequent (>= 2)? |
+| ------ | ----- | ---------------- |
+| Bread  | 4     | yes              |
+| Butter | 3     | yes              |
+| Milk   | 3     | yes              |
 
 **C2 -> L2** (scan 2 -- join L1 with itself, 3 possible pairs, count each):
 
-| Pair | Count | Frequent? |
-|---|---|---|
-| Bread, Butter | 2 (T1, T2) | yes |
-| Bread, Milk | 2 (T1, T3) | yes |
-| Butter, Milk | 2 (T1, T4) | yes |
+| Pair          | Count      | Frequent? |
+| ------------- | ---------- | --------- |
+| Bread, Butter | 2 (T1, T2) | yes       |
+| Bread, Milk   | 2 (T1, T3) | yes       |
+| Butter, Milk  | 2 (T1, T4) | yes       |
 
 All three pairs clear the threshold -> L2 = 3 pairs.
 
@@ -150,14 +146,14 @@ found in Part 1, reached by a different route.
 
 ## Part 3: Final Frequent Itemsets
 
-| Itemset | Support count |
-|---|---|
-| {Bread} | 4 |
-| {Butter} | 3 |
-| {Milk} | 3 |
-| {Bread, Butter} | 2 |
-| {Bread, Milk} | 2 |
-| {Butter, Milk} | 2 |
+| Itemset         | Support count |
+| --------------- | ------------- |
+| {Bread}         | 4             |
+| {Butter}        | 3             |
+| {Milk}          | 3             |
+| {Bread, Butter} | 2             |
+| {Bread, Milk}   | 2             |
+| {Butter, Milk}  | 2             |
 
 No 3-itemset is frequent: {Bread, Milk, Butter} only occurs together in
 T1, support count 1, below the threshold of 2. Both algorithms were
